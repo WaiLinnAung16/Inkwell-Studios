@@ -1,19 +1,46 @@
+import { Show, SignInButton, SignUpButton } from "@clerk/nextjs"
+import { auth } from "@clerk/nextjs/server"
+import Link from "next/link"
+import { redirect } from "next/navigation"
+
 import { Button } from "@/components/ui/button"
 
-export default function Page() {
+export default async function Page() {
+  const { userId } = await auth()
+
+  if (userId) {
+    redirect("/dashboard")
+  }
+
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
+    <main className="mx-auto flex min-h-screen w-full max-w-6xl items-center px-6 py-16">
+      <section className="w-full rounded-2xl border border-border bg-card p-10 text-card-foreground">
+        <p className="text-xs tracking-[0.22em] uppercase text-muted-foreground">
+          Inkwell Studios
+        </p>
+        <h1 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight">
+          Client Portal
+        </h1>
+        <p className="mt-4 max-w-2xl text-sm text-muted-foreground">
+          Sign in to access your dashboard, browse flash designs, and submit
+          booking requests.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <Show when="signed-out">
+            <SignInButton mode="modal">
+              <Button>Log in</Button>
+            </SignInButton>
+            <SignUpButton mode="modal">
+              <Button variant="outline">Create account</Button>
+            </SignUpButton>
+          </Show>
+          <Show when="signed-in">
+            <Button asChild>
+              <Link href="/dashboard">Go to dashboard</Link>
+            </Button>
+          </Show>
         </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+      </section>
+    </main>
   )
 }
