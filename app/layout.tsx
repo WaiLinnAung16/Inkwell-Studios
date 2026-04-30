@@ -1,9 +1,5 @@
 import {
   ClerkProvider,
-  Show,
-  SignInButton,
-  SignUpButton,
-  UserButton,
 } from "@clerk/nextjs"
 import { Geist_Mono, Inter } from "next/font/google"
 
@@ -31,16 +27,7 @@ export default function RootLayout({
     >
       <body>
         <ClerkProvider>
-          <ThemeProvider>
-            <header className="flex items-center justify-end gap-2 border-b px-4 py-3">
-              <Show when="signed-out">
-                <SignInButton />
-                <SignUpButton />
-              </Show>
-              <Show when="signed-in">
-                <UserButton />
-              </Show>
-            </header>
+          <ThemeProvider defaultTheme="dark">
             {children}
           </ThemeProvider>
         </ClerkProvider>
