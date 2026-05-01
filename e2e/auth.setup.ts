@@ -9,7 +9,7 @@ test("authenticate and save storage state", async ({ page }) => {
   test.skip(!email || !password, "Set E2E_LOGIN_EMAIL and E2E_LOGIN_PASSWORD to run auth setup.");
 
   await page.goto("/");
-  await page.getByRole("button", { name: "Log in" }).click();
+  await page.getByRole("button", { name: "Login with Clerk" }).click();
   await page.getByRole("textbox", { name: "Email address" }).fill(email!);
   await page.getByRole("textbox", { name: "Password" }).fill(password!);
   await page.getByRole("button", { name: "Continue" }).click();

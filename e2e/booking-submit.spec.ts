@@ -8,15 +8,8 @@ test("submits booking request from booking form", async ({ page }) => {
 
   await page.goto("/dashboard?view=booking");
 
-  await page
-    .locator("select")
-    .first()
-    .selectOption({ label: /FL-001 - Midnight Panther/i });
-
-  await page
-    .locator("select")
-    .nth(1)
-    .selectOption({ label: /available/i });
+  await page.locator('select[name="designId"]').selectOption({ index: 1 });
+  await page.locator('select[name="slotId"]').selectOption({ index: 1 });
 
   await page.getByRole("button", { name: /Submit Booking Request/i }).click();
   await expect(page.getByText(/Booking request submitted/i)).toBeVisible();

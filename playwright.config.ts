@@ -1,4 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
+import fs from "node:fs";
+
+const authStatePath = "playwright/.auth/user.json";
+const hasAuthState = fs.existsSync(authStatePath);
 
 export default defineConfig({
   testDir: "./e2e",
@@ -30,7 +34,7 @@ export default defineConfig({
       name: "chromium",
       use: {
         ...devices["Desktop Chrome"],
-        storageState: "playwright/.auth/user.json",
+        storageState: hasAuthState ? authStatePath : undefined,
       },
       dependencies: ["setup"],
     },

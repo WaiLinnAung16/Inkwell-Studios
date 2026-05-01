@@ -1,12 +1,24 @@
-import { clerkMiddleware } from "@clerk/nextjs/server"
-import { createRouteMatcher } from "@clerk/nextjs/server"
+import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server"
+import { NextResponse } from "next/server"
+
+import { COOKIE_NAME, verifyDemoSessionToken } from "@/lib/demo-session"
 
 const isProtectedRoute = createRouteMatcher(["/dashboard(.*)"])
 
 export default clerkMiddleware(async (auth, req) => {
-  if (isProtectedRoute(req)) {
-    await auth.protect()
+  if (!isProtectedRoute(req)) {
+    return NextResponse.next()
   }
+
+  const demoCookie = req.cookies.get(COOKIE_NAME)?.value
+  if (demoCookie) {
+    const session = await verifyDemoSessionToken(demoCookie)
+    if (session) {
+      return NextResponse.next()
+    }
+  }
+
+  await auth.protect()
 })
 
 export const config = {
